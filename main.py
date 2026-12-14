@@ -13,6 +13,7 @@ brief asks for under 120 words.
 
 import os
 
+WORD_LIMIT = 120
 LIGHT = "soft window light from the left, gentle shadow to the right"
 FINISH = (
     "true colours, crisp label, subtle reflection, "
@@ -40,7 +41,7 @@ LINE = f"{TEMPLATE} {EXAMPLE} {REUSE_RULE}"
 
 def main() -> None:
     assert 1 <= len(LINE) <= 780, f"entry must be 1-780 chars, got {len(LINE)}"
-    assert len(LINE.split()) < 120, f"entry must be <120 words, got {len(LINE.split())}"
+    assert len(LINE.split()) < WORD_LIMIT, f"entry must be <{WORD_LIMIT} words, got {len(LINE.split())}"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
